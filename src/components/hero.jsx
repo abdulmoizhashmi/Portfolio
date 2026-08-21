@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { FaStar, FaBolt, FaRocket, FaBullseye } from "react-icons/fa";
-import profileImg from "../assets/profile.jpg";
 
 function Hero() {
   return (
@@ -21,23 +20,32 @@ function Hero() {
 
             {/* Name / Heading */}
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight text-[#0f2046] dark:text-white mb-6">
-              Hello, You. <br />
-              I'm <span className="text-[#00a6fb]">Abdul Moiz</span>
+              We Build Digital <br />
+              <span className="text-[#00a6fb]">Infrastructure</span> For <br />
+              Modern Enterprises.
             </h1>
 
             {/* Description */}
             <p className="mt-4 text-lg text-slate-500 dark:text-slate-400 leading-8 max-w-xl">
-              I'm a Freelance UI/UX Designer and Developer based in Islamabad, Pakistan. I strive to build immersive and beautiful web applications carefully crafted code and user-centric design.
+              i'm a Freelance UI/UX Designer and Developer based in Islamabad,
+              Pakistan. I strives to build immersive and beautiful web applications
+              carefully crafted code and user-centric design.
             </p>
 
             {/* Buttons */}
             <div className="mt-12 flex flex-wrap gap-6 items-center">
               <a
                 href="#contact"
-                className="group px-8 py-4 rounded-full bg-[#00a6fb] text-white font-semibold shadow-[0_4px_14px_0_rgba(0,166,251,0.39)] hover:bg-[#0f2046] transition duration-300 flex items-center gap-2"
+                className="group px-8 py-4 rounded-full bg-[#00a6fb] text-white font-semibold shadow-[0_4px_14px_0_rgba(0,166,251,0.39)] hover:shadow-[0_6px_20px_rgba(0,166,251,0.23)] hover:bg-[#008ccf] transition duration-300 flex items-center gap-2"
               >
                 Get Started
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </a>
+              <a
+                href="#projects"
+                className="px-8 py-4 text-[#0f2046] dark:text-white font-semibold hover:text-[#00a6fb] dark:hover:text-[#00a6fb] transition duration-300 flex items-center gap-2"
+              >
+                Our Portfolio <span className="text-slate-400">→</span>
               </a>
             </div>
           </div>
@@ -74,10 +82,15 @@ function Hero() {
               className="relative w-72 h-72 lg:w-[380px] lg:h-[380px] rounded-full overflow-hidden shadow-2xl hover:shadow-[0_0_40px_rgba(0,166,251,0.4)] transition-all duration-300 z-10 border-4 border-white dark:border-[#0f172a] bg-gradient-to-br from-[#00a6fb]/20 to-[#0f2046]/20"
             >
               <img 
-                src={profileImg} 
+                src="/profile.jpg" 
                 alt="Abdul Moiz" 
                 className="w-full h-full object-cover"
+                onError={(e) => { e.target.style.display = 'none'; }}
               />
+              {/* Fallback initials if image not found */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-8xl lg:text-9xl font-extrabold text-[#00a6fb]/30">AM</span>
+              </div>
             </motion.div>
 
           </div>
